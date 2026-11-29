@@ -19,7 +19,7 @@ cask "bridge" do
 
   # Bridge updates itself from GitHub Releases (AppUpdate), so `brew upgrade` leaves it alone.
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Bridge.app"
 
