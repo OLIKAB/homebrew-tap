@@ -1,12 +1,13 @@
 # The Homebrew cask for Bridge, published as Casks/bridge.rb in OLIKAB/homebrew-tap by
 # `./build.sh --release`, which fills in the version and the zip's checksum. Edit it here, not in the tap:
-# the next release overwrites the tap's copy.
+# the next release overwrites the tap's copy. Homebrew 7 loads other taps' casks only once trusted, so the
+# install is `brew trust --tap olikab/tap && brew install --cask olikab/tap/bridge`. The token can't be
+# just "bridge" in homebrew/cask, where Quixel Bridge has it.
 cask "bridge" do
   version "1.2.0"
   sha256 "d155994611b509dbb9804ec272609b7d55b93a90c46b05e708299a3039fc7f7b"
 
-  url "https://github.com/OLIKAB/bridge/releases/download/bridge-v#{version}/Bridge-#{version}.zip",
-      verified: "github.com/OLIKAB/bridge/"
+  url "https://github.com/OLIKAB/bridge/releases/download/bridge-v#{version}/Bridge-#{version}.zip"
   name "Bridge"
   desc "Menu bar app for git repositories, dev servers and coding agents"
   homepage "https://bridge.olikab.com/"
