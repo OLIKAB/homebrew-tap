@@ -1,0 +1,33 @@
+# The Homebrew cask for Bridge, published as Casks/bridge.rb in OLIKAB/homebrew-tap by
+# `./build.sh --release`, which fills in the version and the zip's checksum. Edit it here, not in the tap:
+# the next release overwrites the tap's copy.
+cask "bridge" do
+  version "1.2.0"
+  sha256 "d155994611b509dbb9804ec272609b7d55b93a90c46b05e708299a3039fc7f7b"
+
+  url "https://github.com/OLIKAB/bridge/releases/download/bridge-v#{version}/Bridge-#{version}.zip",
+      verified: "github.com/OLIKAB/bridge/"
+  name "Bridge"
+  desc "Menu bar app for git repositories, dev servers and coding agents"
+  homepage "https://bridge.olikab.com/"
+
+  livecheck do
+    url :url
+    regex(/^bridge-v(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
+  end
+
+  # Bridge updates itself from GitHub Releases (AppUpdate), so `brew upgrade` leaves it alone.
+  auto_updates true
+  depends_on macos: ">= :sonoma"
+
+  app "Bridge.app"
+
+  uninstall quit: "com.olikab.bridge"
+
+  zap trash: [
+    "~/Library/Application Support/Bridge",
+    "~/Library/Caches/com.olikab.bridge",
+    "~/Library/Preferences/com.olikab.bridge.plist",
+  ]
+end
