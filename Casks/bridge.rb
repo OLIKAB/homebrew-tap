@@ -4,8 +4,8 @@
 # install is `brew trust --tap olikab/tap && brew install --cask olikab/tap/bridge`. The token can't be
 # just "bridge" in homebrew/cask, where Quixel Bridge has it.
 cask "bridge" do
-  version "1.2.3"
-  sha256 "e2d84e1e28a381966f2266785fd6940d328dfe1564b50ec900d13fec01cfd7cf"
+  version "1.2.4"
+  sha256 "de93d078d7d7ae2d5c45359039df9fb1cf5817f134f93ca1a4088e6817dc77f3"
 
   url "https://github.com/OLIKAB/bridge/releases/download/bridge-v#{version}/Bridge-#{version}.zip"
   name "Bridge"
